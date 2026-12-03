@@ -1,0 +1,17 @@
+services:
+  db:
+    image: postgres:16
+    container_name: churn_db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: churn
+      POSTGRES_PASSWORD: churn123
+      POSTGRES_DB: churndb
+    ports:
+      - "5433:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./sql/schema.sql:/docker-entrypoint-initdb.d/01_schema.sql:ro
+
+volumes:
+  pgdata:
