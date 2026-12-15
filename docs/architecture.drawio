@@ -1,0 +1,52 @@
+<mxfile host="app.diagrams.net">
+  <diagram name="Architecture" id="arch">
+    <mxGraphModel dx="960" dy="480" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1000" pageHeight="520" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="csv" value="Kaggle CSV&lt;br&gt;(Telco Churn)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+          <mxGeometry x="40" y="40" width="150" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="load" value="&lt;b&gt;load_data.py&lt;/b&gt;&lt;br&gt;data loading" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;" vertex="1" parent="1">
+          <mxGeometry x="40" y="170" width="150" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="bench" value="&lt;b&gt;benchmark.py&lt;/b&gt;&lt;br&gt;table vs JSONB" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;" vertex="1" parent="1">
+          <mxGeometry x="40" y="320" width="150" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="db" value="&lt;b&gt;PostgreSQL 16&lt;/b&gt;&lt;br&gt;Docker · port 5433&lt;br&gt;&lt;br&gt;customers&lt;br&gt;customers_json&lt;br&gt;model_runs&lt;br&gt;predictions&lt;br&gt;benchmark_results" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=18;fillColor=#dae8fc;strokeColor=#6c8ebf;verticalAlign=top;spacingTop=10;" vertex="1" parent="1">
+          <mxGeometry x="320" y="92" width="200" height="306" as="geometry"/>
+        </mxCell>
+        <mxCell id="train" value="&lt;b&gt;train.py&lt;/b&gt;&lt;br&gt;ML model&lt;br&gt;(LogReg, Random Forest)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="680" y="80" width="190" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="app" value="&lt;b&gt;app.py&lt;/b&gt;&lt;br&gt;Streamlit dashboard" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="1">
+          <mxGeometry x="680" y="270" width="190" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="user" value="User" style="ellipse;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="715" y="398" width="120" height="44" as="geometry"/>
+        </mxCell>
+        <mxCell id="e1" value="read once" style="endArrow=classic;html=1;" edge="1" parent="1" source="csv" target="load">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e2" value="INSERT" style="endArrow=classic;html=1;" edge="1" parent="1" source="load" target="db">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e3" value="SELECT" style="endArrow=classic;startArrow=classic;html=1;" edge="1" parent="1" source="bench" target="db">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e4" value="1. SELECT data" style="edgeStyle=orthogonalEdgeStyle;endArrow=classic;html=1;exitX=1;exitY=0.12;entryX=0;entryY=0.3;" edge="1" parent="1" source="db" target="train">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e5" value="2. INSERT predictions" style="edgeStyle=orthogonalEdgeStyle;endArrow=classic;html=1;exitX=0;exitY=0.75;entryX=1;entryY=0.24;" edge="1" parent="1" source="train" target="db">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e6" value="3. SELECT results" style="endArrow=classic;html=1;exitX=1;exitY=0.68;entryX=0;entryY=0.5;" edge="1" parent="1" source="db" target="app">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e7" value="HTTP" style="endArrow=classic;startArrow=classic;html=1;" edge="1" parent="1" source="app" target="user">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
